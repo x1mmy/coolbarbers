@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICE-COLD THA BARBER | Merrylands</title>
+  <meta name="description" content="ICE-COLD THA BARBER in Merrylands. Precision fades, beard work, and premium cuts. Book online or walk in.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f4f1;
+      --white: #ffffff;
+      --void: #0c0c0b;
+      --steel: #595854;
+      --muted: #9c9991;
+      --rule: #dddbd6;
+      --blade: #0068ff;
+      --f-head: "Syne", system-ui, sans-serif;
+      --f-mono: "DM Mono", "Courier New", monospace;
+      --max-w: 1200px;
+      --space: 1rem;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--void);
+      font-family: var(--f-head);
+      overflow-x: hidden;
+      line-height: 1.4;
+    }
+
+    .wrap {
+      width: min(var(--max-w), 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--paper) 92%, white 8%);
+      border-bottom: 1px solid var(--rule);
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      min-height: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-logo {
+      text-decoration: none;
+      color: var(--void);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .nav-logo .blade { color: var(--blade); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav-link, .nav-book {
+      text-decoration: none;
+      font-family: var(--f-mono);
+      letter-spacing: 0.1em;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+    }
+    .nav-link {
+      color: var(--steel);
+      padding: 0.42rem 0.5rem;
+      border-radius: 999px;
+    }
+    .nav-link:hover { color: var(--void); background: var(--white); }
+    .nav-book {
+      color: var(--paper);
+      background: var(--void);
+      border-radius: 999px;
+      padding: 0.5rem 0.75rem;
+      font-weight: 700;
+    }
+    .nav-book:hover { background: var(--blade); }
+
+    .hero {
+      padding: 0.75rem 0 0;
+      border-bottom: 1px solid var(--rule);
+      min-height: 82svh;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-inner {
+      width: 100%;
+      min-height: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 0.95rem;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(3.35rem, 17vw, 12rem);
+      line-height: 0.8;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+    .hero h1 span {
+      display: block;
+      margin-top: 0.05em;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--void);
+      opacity: 0.16;
+      font-size: clamp(2.35rem, 8.8vw, 6.2rem);
+      letter-spacing: -0.025em;
+      line-height: 0.92;
+      white-space: nowrap;
+    }
+    .hero-blade {
+      margin-top: 0.65rem;
+      height: 2px;
+      width: 100%;
+      background: var(--blade);
+    }
+    .hero-loc {
+      margin-top: 0.35rem;
+      text-align: right;
+      font-family: var(--f-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+    .hero-meta {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.7rem;
+      grid-template-columns: 1fr;
+    }
+    .meta-card {
+      border: 1px solid var(--rule);
+      background: var(--white);
+      border-radius: 6px;
+      padding: 0.62rem;
+    }
+    .meta-card small {
+      display: block;
+      font-family: var(--f-mono);
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+    }
+    .meta-card strong {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--void);
+    }
+    .hero-cta-row {
+      margin-top: 0.75rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-family: var(--f-mono);
+      letter-spacing: 0.13em;
+      font-size: 0.66rem;
+      border-radius: 999px;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid transparent;
+      font-weight: 500;
+    }
+    .btn-primary {
+      background: var(--void);
+      color: var(--paper);
+    }
+    .btn-primary:hover { background: var(--blade); }
+    .btn-ghost {
+      border-color: var(--rule);
+      color: var(--void);
+      background: var(--white);
+    }
+    .btn-ghost:hover {
+      border-color: var(--blade);
+      color: var(--blade);
+    }
+
+    .section {
+      padding: 2.2rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section h2 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.4rem, 7vw, 2.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .about p {
+      margin: 0 0 0.9rem;
+      color: var(--steel);
+      font-size: 0.96rem;
+      line-height: 1.75;
+      max-width: 70ch;
+    }
+    .about-note {
+      margin-top: 0.7rem;
+      padding: 0.9rem;
+      border: 1px solid var(--rule);
+      background: var(--white);
+      border-radius: 8px;
+    }
+    .about-note small {
+      font-family: var(--f-mono);
+      text-transform: uppercase;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      color: var(--blade);
+    }
+
+    .services {
+      background: var(--void);
+      color: var(--paper);
+    }
+    .services .wrap { padding-block: 2.2rem; }
+    .services-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .services-top p {
+      margin: 0;
+      color: rgba(245, 244, 241, 0.58);
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+    .service-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .service-item {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.9rem 0;
+      display: grid;
+      gap: 0.45rem;
+      grid-template-columns: 1fr;
+    }
+    .service-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.7rem;
+      align-items: baseline;
+    }
+    .service-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .service-price {
+      font-size: 0.95rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .service-meta {
+      margin: 0;
+      font-size: 0.72rem;
+      color: rgba(245, 244, 241, 0.65);
+      font-family: var(--f-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .service-desc {
+      margin: 0;
+      color: rgba(245, 244, 241, 0.75);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      max-width: 62ch;
+    }
+
+    .hours-grid {
+      border-top: 1px solid var(--rule);
+      margin-top: 1rem;
+    }
+    .day-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: center;
+    }
+    .day-row strong {
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+    .day-row span {
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--steel);
+      text-transform: uppercase;
+    }
+    .closed { color: var(--muted); }
+    .late { color: var(--blade); }
+
+    .contact {
+      background: var(--void);
+      color: var(--paper);
+      border-top: 2px solid var(--blade);
+    }
+    .contact .wrap {
+      padding-block: 2.2rem;
+    }
+    .contact h2 {
+      margin-top: 0;
+    }
+    .contact-grid {
+      display: grid;
+      gap: 1.1rem;
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .contact-tel {
+      color: var(--blade);
+      text-decoration: none;
+      font-size: clamp(1.25rem, 7vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .contact-tel:hover { color: var(--paper); }
+    .contact-address {
+      color: rgba(245, 244, 241, 0.76);
+      font-family: var(--f-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.08em;
+      line-height: 1.8;
+      text-transform: uppercase;
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    footer {
+      background: var(--void);
+      color: rgba(245, 244, 241, 0.55);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 1rem 0 1.5rem;
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .foot-inner {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .wrap { width: min(var(--max-w), 100% - 3rem); }
+      .nav-link, .nav-book { font-size: 0.66rem; }
+      .hero {
+        min-height: 88svh;
+        padding-top: 0;
+      }
+      .hero h1 { font-size: clamp(5rem, 17vw, 13rem); }
+      .hero-meta {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+      }
+      .meta-card { border-radius: 0; }
+      .meta-card:not(:first-child) { border-left: none; }
+      .hero-cta-row { margin-top: 0.95rem; }
+      .section { padding: 3.4rem 0; }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 2rem;
+      }
+      .services .wrap { padding-block: 3rem; }
+      .service-item {
+        grid-template-columns: 1fr auto;
+        gap: 0.4rem 1rem;
+        align-items: start;
+      }
+      .service-main { grid-column: 1 / 2; }
+      .service-price { grid-column: 2 / 3; grid-row: 1 / 3; }
+      .hours-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        align-items: start;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .wrap { width: min(var(--max-w), 100% - 5rem); }
+      .hero {
+        min-height: calc(100svh - 60px);
+        max-height: 980px;
+      }
+      .hero-inner { padding-bottom: 1.1rem; }
+      .hero h1 { font-size: clamp(6.5rem, 16.6vw, 14.5rem); }
+      .hero h1 span { font-size: clamp(2.35rem, 7.2vw, 5.8rem); }
+      .services .wrap { padding-block: 4rem; }
+      .service-name, .service-price { font-size: 1.1rem; }
+      .section { padding: 4.2rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="nav-logo" href="#top">ICE<span class="blade">-</span>COLD BARBERS</a>
+      <div class="nav-links">
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#hours">Hours</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-book" href="https://booksy.com/en-au/5573_ice-cold-tha-barber_barbers_30199_merrylands" target="_blank" rel="noopener noreferrer">Book</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-inner">
+      <h1>ICE-COLD <span>THA BARBER</span></h1>
+      <div class="hero-blade"></div>
+      <div class="hero-loc">171 Pitt St, Merrylands NSW 2160</div>
+      <div class="hero-meta">
+        <article class="meta-card">
+          <small>Location</small>
+          <strong>171 Pitt St, Merrylands</strong>
+        </article>
+        <article class="meta-card">
+          <small>Rating</small>
+          <strong>4.9 (362 reviews)</strong>
+        </article>
+        <article class="meta-card">
+          <small>Speciality</small>
+          <strong>Skin fades + beard work</strong>
+        </article>
+        <article class="meta-card">
+          <small>Walk-ins</small>
+          <strong>Tue to Sat welcome</strong>
+        </article>
+      </div>
+      <div class="hero-cta-row">
+        <a class="btn btn-primary" href="https://booksy.com/en-au/5573_ice-cold-tha-barber_barbers_30199_merrylands" target="_blank" rel="noopener noreferrer">Book on Booksy</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/icecoldthabarberr/" target="_blank" rel="noopener noreferrer">View Instagram</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section about" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>Precision cuts, no guesswork.</h2>
+      </div>
+      <div>
+        <p>Bobby built ICE-COLD around one simple rule: every client leaves sharper than they arrived. Whether you need a clean fade, beard shape, or full premium session, the detail stays consistent.</p>
+        <p>The studio is based in Merrylands with flexible walk-ins and fast online booking. For first-timers, kids, or anyone unsure on style, Bobby takes the time to consult before the clippers touch your hair.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="services-top">
+        <h2>Services & Pricing</h2>
+        <p>Walk-ins welcome</p>
+      </div>
+      <ul class="service-list">
+        <li class="service-item">
+          <div class="service-main">
+            <div class="service-head"><h3 class="service-name">MEN SKIN FADE WITH BEARD</h3><span class="service-price">$65.00+</span></div>
+            <p class="service-meta">50 min</p>
+          </div>
+        </li>
+        <li class="service-item">
+          <div class="service-main">
+            <div class="service-head"><h3 class="service-name">Skin fade with scissor cut</h3><span class="service-price">$55.00</span></div>
+            <p class="service-meta">45 min</p>
+          </div>
+        </li>
+        <li class="service-item">
+          <div class="service-main">
+            <div class="service-head"><h3 class="service-name">Face mask with hot towel</h3><span class="service-price">$30.00+</span></div>
+            <p class="service-meta">40 min</p>
+          </div>
+        </li>
+        <li class="service-item">
+          <div class="service-main">
+            <div class="service-head"><h3 class="service-name">LADIES CUTS</h3><span class="service-price">$55.00+</span></div>
+            <p class="service-meta">45 min</p>
+          </div>
+        </li>
+        <li class="service-item">
+          <div class="service-main">
+            <div class="service-head"><h3 class="service-name">SPONGE TWIST</h3><span class="service-price">$10.00</span></div>
+            <p class="service-meta">10 min</p>
+          </div>
+        </li>
+        <li class="service-item">
+          <div class="service-main">
+            <div class="service-head"><h3 class="service-name">Dreadlocks Retouched From $120 TO $200 Plus</h3><span class="service-price">$120.00+</span></div>
+            <p class="service-meta">2 h</p>
+          </div>
+        </li>
+        <li class="service-item">
+          <div class="service-main">
+            <div class="service-head"><h3 class="service-name">Luxury Premium Cuts</h3><span class="service-price">$150.00</span></div>
+            <p class="service-meta">1 h 20 min</p>
+            <p class="service-desc">Proper face scrub with steam machine and face mask treatment included.</p>
+          </div>
+        </li>
+        <li class="service-item">
+          <div class="service-main">
+            <div class="service-head"><h3 class="service-name">Wedding package. Per person</h3><span class="service-price">$120.00</span></div>
+            <p class="service-meta">1 h 20 min</p>
+          </div>
+        </li>
+        <li class="service-item">
+          <div class="service-main">
+            <div class="service-head"><h3 class="service-name">BLACK HAIR DYE</h3><span class="service-price">$50.00</span></div>
+            <p class="service-meta">30 min</p>
+          </div>
+        </li>
+        <li class="service-item">
+          <div class="service-main">
+            <div class="service-head"><h3 class="service-name">Hair design start from</h3><span class="service-price">$10.00</span></div>
+            <p class="service-meta">30 min</p>
+          </div>
+        </li>
+        <li class="service-item">
+          <div class="service-main">
+            <div class="service-head"><h3 class="service-name">Wedding Hiring Contact Management</h3><span class="service-price">$120.00+</span></div>
+            <p class="service-meta">30 min</p>
+          </div>
+        </li>
+      </ul>
+      <p style="margin: 1rem 0 0; font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.1em; color: rgba(245, 244, 241, 0.6); text-transform: uppercase;">
+        Final prices/availability may change on Booksy.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="hours">
+    <div class="wrap hours-layout">
+      <div>
+        <h2>Opening hours</h2>
+        <p style="margin:0; color:var(--steel); max-width:60ch; font-size:0.95rem; line-height:1.7;">
+          Walk-ins are welcome, but booking ahead on busy days is recommended.
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="https://booksy.com/en-au/5573_ice-cold-tha-barber_barbers_30199_merrylands" target="_blank" rel="noopener noreferrer">Book now</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/icecoldthabarberr/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+      <div class="hours-grid">
+        <div class="day-row"><strong>Monday</strong><span class="closed">Closed</span></div>
+        <div class="day-row"><strong>Tuesday</strong><span>10:00 - 19:00</span></div>
+        <div class="day-row"><strong>Wednesday</strong><span>10:00 - 19:00</span></div>
+        <div class="day-row"><strong>Thursday</strong><span class="late">10:00 - 20:00</span></div>
+        <div class="day-row"><strong>Friday</strong><span>10:00 - 19:00</span></div>
+        <div class="day-row"><strong>Saturday</strong><span>10:00 - 17:00</span></div>
+        <div class="day-row"><strong>Sunday</strong><span class="closed">Closed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Come in. Get fresh.</h2>
+      </div>
+      <div class="contact-block">
+        <a href="tel:+61435750977" class="contact-tel">+61 435 750 977</a>
+        <div class="contact-address">171 Pitt St, Merrylands NSW 2160<br>Tue-Sat, walk-ins welcome</div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://booksy.com/en-au/5573_ice-cold-tha-barber_barbers_30199_merrylands" target="_blank" rel="noopener noreferrer">Book on Booksy</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/icecoldthabarberr/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>ICE-COLD THA BARBER</span>
+      <span>171 Pitt St, Merrylands NSW 2160</span>
+      <span>&copy; 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
